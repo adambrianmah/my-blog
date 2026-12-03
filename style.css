@@ -124,21 +124,28 @@ p {
   text-align: right;
 }
 /* Long-form essays on Bembo post pages (e.g. posts/post3.html) */
+/* headings use exactly the same type settings as .bembo-body p */
 .bembo-body .essay-section,
 .bembo-body .essay-sub {
   font-family: 'ET Bembo', Georgia, serif;
   font-weight: 400;
+  font-size: 1.0rem;
+  line-height: 1.1;
   color: #1c1c1c;
+  word-spacing: -0.05em;
+  -webkit-text-stroke: 0.5px currentColor;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "kern" 0;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.015em;
   max-width: 60ch;
 }
 .bembo-body .essay-section {
-  font-size: 1rem;
-  letter-spacing: 0.08em;
   text-align: center;
   margin: 2.5em 0 1.2em;
 }
 .bembo-body .essay-sub {
-  font-size: 1.05rem;
   margin: 2em 0 0.8em;
 }
 .bembo-body blockquote {
@@ -178,4 +185,12 @@ p {
   padding-left: 2em;
   text-indent: -2em;
   overflow-wrap: anywhere;
+}
+.bembo-body .title-scan {
+  margin: 1em 0 3em;
+  max-width: 60ch;
+}
+.bembo-body .title-scan img {
+  display: block;
+  width: 100%;
 }
