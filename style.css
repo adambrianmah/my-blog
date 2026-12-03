@@ -186,11 +186,13 @@ p {
   text-indent: -2em;
   overflow-wrap: anywhere;
 }
+/* scanned title page: image is trimmed to the ink, so these margins are the real gaps */
 .bembo-body .title-scan {
-  margin: 1em 0 3em;
+  margin: 2.5em 0 3em;
   max-width: 60ch;
 }
 .bembo-body .title-scan img {
   display: block;
-  width: 100%;
+  width: 88%;
+  margin: 0 auto;
 }
