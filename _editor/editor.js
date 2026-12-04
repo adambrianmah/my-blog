@@ -45,7 +45,7 @@
       if (on) { el.contentEditable = "true"; el.setAttribute("data-ce", ""); }
       else { el.removeAttribute("contenteditable"); el.removeAttribute("data-ce"); }
     });
-    say(on ? "Click any text to change it. ⌘I italic · ⌘S save" : (dirty ? "Unsaved changes" : ""));
+    say(on ? "Click any text to change it. ⌘I italic · ⌘S save · quotes curl automatically" : (dirty ? "Unsaved changes" : ""));
   }
 
   function markDirty() {
@@ -88,6 +88,28 @@
       e.preventDefault();
       say("New paragraphs: ask Claude. Shift+Enter adds a line break.");
     }
+  });
+
+  // Smart quotes: turn a typed ' or " into the curly version. It's an opening
+  // quote at the start of a line or after a space, bracket, dash or another
+  // opening quote; otherwise a closing quote (which is also the apostrophe).
+  main.addEventListener("keydown", (e) => {
+    if (!editing || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+    if (e.key !== "'" && e.key !== '"') return;
+    const typed = e.key;
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const at = sel.getRangeAt(0);
+    const block = (at.startContainer.nodeType === 1 ? at.startContainer : at.startContainer.parentElement).closest("[data-ce]");
+    if (!block) return;
+    const before = document.createRange();
+    before.setStart(block, 0);
+    before.setEnd(at.startContainer, at.startOffset);
+    const prev = before.toString().slice(-1);
+    const opening = prev === "" || /[\s(\[{—–“‘\/-]/.test(prev);
+    const curly = typed === "'" ? (opening ? "‘" : "’") : (opening ? "“" : "”");
+    e.preventDefault();
+    document.execCommand("insertText", false, curly);
   });
 
   // Paste as plain text so no outside formatting sneaks in.
