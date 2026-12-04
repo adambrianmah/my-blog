@@ -149,7 +149,7 @@ p {
   margin: 2em 0 0.8em;
 }
 .bembo-body blockquote {
-  margin: 0 0 1em 2em;
+  margin: 1.5em 0 1.5em 2em;  /* a little more room than between paragraphs (1em) */
   max-width: calc(60ch - 2em);
 }
 /* poems/lyrics: the block is centred on the text column (like the figures),
@@ -158,7 +158,7 @@ p {
   display: grid;
   justify-content: center;
   max-width: 60ch;
-  margin: 0 0 1em;  /* same gaps as before centring */
+  margin: 1.5em 0;  /* a little more room than between paragraphs (1em) */
   font-family: 'ET Bembo', Georgia, serif;  /* so 60ch matches the text column */
   font-size: 1rem;
 }
@@ -271,4 +271,10 @@ p {
 .bembo-body .title-scan {
   font-family: 'ET Bembo', Georgia, serif;
   font-size: 1rem;
+}
+
+/* a quote straight under a song/poem title keeps the title's own small gap */
+.bembo-body .essay-sub + .verse,
+.bembo-body .essay-sub + blockquote {
+  margin-top: 0;
 }
