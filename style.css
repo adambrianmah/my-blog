@@ -152,8 +152,15 @@ p {
   margin: 0 0 1em 2em;
   max-width: calc(60ch - 2em);
 }
+/* poems/lyrics: the block is centred on the text column (like the figures),
+   while its lines stay left-aligned with each other, as in a printed book */
 .bembo-body .verse {
-  margin: 0 0 1em 2em;
+  display: grid;
+  justify-content: center;
+  max-width: 60ch;
+  margin: 0.5em 0 1.5em;
+  font-family: 'ET Bembo', Georgia, serif;  /* so 60ch matches the text column */
+  font-size: 1rem;
 }
 .bembo-body .verse p {
   text-align: left;
