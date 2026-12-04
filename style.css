@@ -158,13 +158,17 @@ p {
   display: grid;
   justify-content: center;
   max-width: 60ch;
-  margin: 0.5em 0 1.5em;
+  margin: 0 0 1em;  /* same gaps as before centring */
   font-family: 'ET Bembo', Georgia, serif;  /* so 60ch matches the text column */
   font-size: 1rem;
 }
 .bembo-body .verse p {
   text-align: left;
   hyphens: none;
+}
+/* a grid doesn't let the last stanza's margin merge with the block's, so drop it */
+.bembo-body .verse p:last-child {
+  margin-bottom: 0;
 }
 .bembo-body .verse .in {
   padding-left: 1.5em;
