@@ -146,7 +146,7 @@ p {
   margin: 2.5em 0 1.2em;
 }
 .bembo-body .essay-sub {
-  margin: 2em 0 0.8em;
+  margin: 2em 0 1.2em;  /* same gap below as the section titles */
 }
 .bembo-body blockquote {
   margin: 1.5em 0 1.5em 2em;  /* a little more room than between paragraphs (1em) */
@@ -273,7 +273,7 @@ p {
   font-size: 1rem;
 }
 
-/* a quote straight under a song/poem title keeps the title's own small gap */
+/* a quote straight under a song/poem title gets the title's gap, not the bigger quote gap */
 .bembo-body .essay-sub + .verse,
 .bembo-body .essay-sub + blockquote {
   margin-top: 0;
