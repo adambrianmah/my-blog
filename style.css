@@ -186,12 +186,23 @@ p {
   padding-left: 1.5em;
   max-width: 60ch;
 }
-/* the list numbers come from the <li>, not the <p>, so give the <li> the notes' type too
-   (set on the li itself rather than ::marker, which Safari only partly supports) */
+/* browsers draw list numbers without the text's stroke, spacing and ink colour,
+   so hide them and print each number as part of the note's own text instead */
+.bembo-body .essay-notes ol {
+  list-style: none;
+  counter-reset: note;
+}
 .bembo-body .essay-notes li {
-  font-family: 'ET Bembo', Georgia, serif;
-  font-size: 0.9rem;
-  color: #1c1c1c;
+  counter-increment: note;
+}
+.bembo-body .essay-notes li > p {
+  position: relative;
+}
+.bembo-body .essay-notes li > p::before {
+  content: counter(note) ".";
+  position: absolute;
+  right: 100%;
+  padding-right: 0.4em;
 }
 .bembo-body .essay-notes p,
 .bembo-body .works-cited p {
