@@ -149,8 +149,10 @@ p {
   margin: 2em 0 1.2em;  /* same gap below as the section titles */
 }
 .bembo-body blockquote {
-  margin: 1.5em 0 1.5em 2em;  /* a little more room than between paragraphs (1em) */
-  max-width: calc(60ch - 2em);
+  margin: 1.5em 2em;  /* a little more room than between paragraphs (1em); equal on both sides so it sits centred */
+  max-width: calc(60ch - 4em);
+  font-family: 'ET Bembo', Georgia, serif;  /* so 60ch matches the text column (Arial's ch is wider) */
+  font-size: 1rem;
 }
 /* poems/lyrics: the block is centred on the text column (like the figures),
    while its lines stay left-aligned with each other, as in a printed book */
@@ -286,11 +288,12 @@ p {
      equally on both sides to keep it centred */
   .bembo-body .verse {
     padding: 0 1.5em;
+    box-sizing: border-box;
   }
   .bembo-body blockquote {
     margin-left: 1.5em;
     margin-right: 1.5em;
-    max-width: none;
+    max-width: calc(60ch - 3em);
   }
 }
 
