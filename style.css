@@ -211,11 +211,20 @@ p {
   width: auto;
   height: auto;
 }
+/* captions use exactly the same type settings as the essay text (.bembo-body p) */
 .bembo-body .essay-fig figcaption {
   font-family: 'ET Bembo', Georgia, serif;
-  font-size: 0.85rem;
-  line-height: 1.25;
-  color: #444;
+  font-weight: 400;
+  font-size: 1.0rem;
+  line-height: 1.1;
+  color: #1c1c1c;
+  word-spacing: -0.05em;
+  -webkit-text-stroke: 0.5px currentColor;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "kern" 0;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.015em;
   margin-top: 0.6em;
   padding: 0 1em;
 }
