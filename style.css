@@ -236,8 +236,8 @@ p {
 }
 /* each half gets flex-grow = its width/height ratio (set inline), so both images end up the same height */
 .bembo-body .essay-fig.pair {
-  max-width: 52ch;
-  margin-left: 4ch;  /* (60ch text column - 52ch) / 2: centred under the text */
+  padding: 0 4ch;  /* pair is a little narrower than the text, still centred on it */
+  box-sizing: border-box;
 }
 .bembo-body .essay-fig.pair > div {
   flex-basis: 0;
@@ -250,7 +250,14 @@ p {
 
 @media (max-width: 640px) {
   .bembo-body .essay-fig.pair {
-    margin-left: 0;
+    padding: 0;
     gap: 0.8em;
   }
+}
+
+/* measure figures in the body font so "60ch" is the same width as the text column */
+.bembo-body .essay-fig,
+.bembo-body .title-scan {
+  font-family: 'ET Bembo', Georgia, serif;
+  font-size: 1rem;
 }
