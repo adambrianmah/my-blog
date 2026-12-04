@@ -264,6 +264,16 @@ p {
     padding: 0;
     gap: 0.8em;
   }
+  /* on a phone, long lines wrap and the quote fills the column, so inset it
+     equally on both sides to keep it centred */
+  .bembo-body .verse {
+    padding: 0 1.5em;
+  }
+  .bembo-body blockquote {
+    margin-left: 1.5em;
+    margin-right: 1.5em;
+    max-width: none;
+  }
 }
 
 /* measure figures in the body font so "60ch" is the same width as the text column */
